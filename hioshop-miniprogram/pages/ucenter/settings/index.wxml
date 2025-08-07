@@ -1,0 +1,23 @@
+<view class="container">
+  <button class="avatar-wrapper" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+    <image class="avatar" src="{{root + avatarUrl}}"></image>
+  </button>
+  <view class='edit-container'>
+    <view class="a-item">
+      <image class="icon" src="/images/icon/nick.png"></image>
+      <input type="nickname" class="a-input" bindinput="bindinputNickName" bindblur="bindinputNickName" value="{{nickName || ''}}" placeholder="请点击授权昵称" />
+    </view>
+    <view class="a-item">
+      <image class="icon" src="/images/icon/mobile.png"></image>
+      <button class="phone-btn" open-type="getPhoneNumber" bindgetphonenumber="getPhoneNumber" wx:if="{{!mobile}}">
+        <text class="phone-text">请点击授权手机号</text>
+      </button>
+      <view class="phone-display" wx:else>
+        <text class="phone-text">{{mobile}}</text>
+      </view>
+    </view>
+  </view>
+  <view class='wrap-btn'>
+    <view class="btn-wrap active" bindtap='saveInfo'>保存</view>
+  </view>
+</view>

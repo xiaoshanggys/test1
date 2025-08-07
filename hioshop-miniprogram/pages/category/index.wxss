@@ -1,0 +1,429 @@
+page {
+    height: 100%;
+}
+
+.container {
+    background: #fafafa;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.search {
+    height: 100rpx;
+    width: 100%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    position: fixed;
+    z-index: 99;
+    padding: 0 24rpx;
+}
+
+.search .input {
+    width: 100%;
+    height: 80rpx;
+    background: #f8f8f8;
+    border-radius: 4rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search .icon {
+    width: 30rpx;
+    height: 30rpx;
+}
+
+.search .txt {
+    height: 42rpx;
+    line-height: 42rpx;
+    color: #666;
+    padding-left: 10rpx;
+    font-size: 28rpx;
+}
+
+.catalog {
+    flex: 1;
+    width: 100%;
+    background: #fff;
+    display: flex;
+    border-top: 1px solid #fafafa;
+    margin-top: 100rpx;
+    height: calc(100vh - 100rpx);
+}
+
+/* 左侧分类导航栏样式 */
+.catalog .nav {
+    width: 120rpx; /* 导航栏宽度 */
+    height: calc(100vh - 100rpx); /* 高度为视口高度减去搜索栏高度 */
+    overflow-y: auto; /* 允许垂直滚动 */
+    background: #fff;
+    border-right: 1rpx solid #f0f0f0;
+}
+
+/* 分类导航项样式 */
+.catalog .nav .item {
+    text-align: center;      /* 文字居中 */
+    line-height: 90rpx;      /* 行高与高度一致，垂直居中 */
+    width: 120rpx;           /* 宽度与导航栏一致 */
+    height: 90rpx;           /* 每项高度 */
+    color: #333;             /* 默认字体颜色 */
+    font-size: 26rpx;        /* 默认字体大小 */
+    box-sizing: border-box;  /* 盒模型 */
+}
+
+/* 当前激活分类项样式 */
+.catalog .nav .item.active {
+    color: #ff3456;          /* 激活时字体颜色 */
+    font-size: 32rpx;        /* 激活时字体变大 */
+    font-weight: 500;        /* 激活时字体加粗 */
+}
+
+/* 右侧商品列表区域样式 */
+.catalog .cate {
+    flex: 1;                 /* 占据剩余空间 */
+    height: calc(100vh - 100rpx); /* 高度为视口高度减去搜索栏高度 */
+    padding: 0 24rpx 0 24rpx;/* 内边距 */
+    overflow-y: auto; /* 允许垂直滚动 */
+    background: #fafafa;
+}
+
+/* “加载更多”按钮样式 */
+.catalog .cate .show-more {
+    height: 100rpx;          /* 按钮高度 */
+    line-height: 100rpx;     /* 文字垂直居中 */
+    padding-bottom: 100rpx;  /* 底部内边距 */
+    text-align: center;      /* 文字居中 */
+    font-size: 26rpx;        /* 字体大小 */
+    color: #52a9e2;          /* 字体颜色 */
+}
+
+.catalog .cate .no-more {
+    height: 100rpx;
+    line-height: 100rpx;
+    padding-bottom: 100rpx;
+    text-align: center;
+    font-size: 26rpx;
+    color: #666;
+}
+
+.catalog .cate .loading-wrap {
+    width: 100%;
+    height: 500rpx;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+}
+.catalog .cate .loading-wrap .img{
+    width: 60rpx;
+    height: 60rpx;
+    margin-bottom: 20rpx;
+}
+.catalog .cate .loading-wrap .text{
+    font-size: 26rpx;
+    color: #999;
+}
+
+.catalog .cate .banner-container {
+    margin-top: 20rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.catalog .cate .banner-container .banner-image-wrap {
+    width: 100%;
+}
+
+.catalog .cate .banner-container image {
+    width: 100%;
+    border-radius: 8rpx;
+}
+
+.catalog .cate .banner-container .text{
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    text-align: center;
+    font-size: 30rpx;
+    font-weight: 500;
+    z-index: 9;
+    color: #fff;
+}
+
+.catalog .cate .banner-container .bg{
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: #000;
+    border-radius: 10rpx;
+    opacity: 0.2;
+}
+
+.catalog .hd {
+    height: 108rpx;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.catalog .hd .txt {
+    font-size: 24rpx;
+    text-align: center;
+    color: #333;
+    padding: 0 10rpx;
+    width: auto;
+}
+
+.catalog .hd .line {
+    width: 40rpx;
+    height: 1px;
+    background: #d9d9d9;
+}
+
+.catalog .bd {
+    height: auto;
+    width: 100%;
+    overflow: hidden;
+}
+
+.catalog .bd .item {
+    display: block;
+    float: left;
+    height: 216rpx;
+    width: 144rpx;
+    margin-right: 34rpx;
+}
+
+.catalog .bd .item.last {
+    margin-right: 0;
+}
+
+.catalog .bd .item .icon {
+    height: 144rpx;
+    width: 144rpx;
+}
+
+.catalog .bd .item .txt {
+    display: block;
+    text-align: center;
+    font-size: 24rpx;
+    color: #333;
+    height: 72rpx;
+    width: 144rpx;
+}
+
+.clearfix:after {
+    visibility: hidden;
+    display: block;
+    font-size: 0;
+    content: " ";
+    clear: both;
+    height: 0;
+}
+
+.list-wrap {
+    display: block;
+    width: 100%;
+    padding: 24rpx 0 0 0;
+    height: auto;
+    box-sizing: border-box;
+}
+
+.list-wrap .goods-box {
+    width: 100%;
+    /* height: 330rpx; */
+    display: block;
+    margin: 0 0 20rpx 0;
+    background: #fff;
+    border-radius: 12rpx;
+    overflow: hidden;
+    box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05);
+}
+
+.list-wrap .no-margin {
+    margin-right: 0;
+}
+
+.goods-box .navi-url {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 20rpx;
+}
+
+.goods-box .navi-url .image {
+    width: 200rpx;
+    height: 200rpx;
+    border-radius: 8rpx;
+    background: #f9f9f9;
+    margin-right: 20rpx;
+    flex-shrink: 0;
+}
+
+.goods-box .navi-url .box {
+    height: 200rpx;
+    width: 200rpx;
+    position: relative;
+    margin-right: 20rpx;
+    flex-shrink: 0;
+}
+
+.goods-box .navi-url .box .new-tag {
+    height: 36rpx;
+    width: 60rpx;
+    background: #ca2a1d;
+    position: absolute;
+    top: 20rpx;
+    left: 0;
+    line-height: 36rpx;
+    text-align: center;
+    font-size: 18rpx;
+    color: #fff;
+    border-radius: 0 40rpx 40rpx 0;
+}
+
+.goods-box .navi-url .goods-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 200rpx;
+    padding-right: 20rpx;
+}
+
+.goods-box .navi-url .goods-info .goods-intro-scroll {
+    height: 40rpx;
+    margin-bottom: 8rpx;
+    white-space: nowrap;
+}
+
+.goods-box .navi-url .goods-info .goods-title {
+    font-size: 28rpx;
+    color: #222;
+    margin-bottom: 8rpx;
+    display: -webkit-box;
+    word-break: break-all;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-weight: 500;
+}
+
+.goods-box .navi-url .goods-info .goods-intro {
+    font-size: 24rpx;
+    color: #888;
+    line-height: 40rpx;
+    white-space: nowrap;
+    display: inline-block;
+}
+
+.goods-box .navi-url .goods-info .price-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 16rpx;
+    padding-top: 16rpx;
+    border-top: 1rpx solid #f5f5f5;
+}
+
+.goods-box .navi-url .goods-info .price-container .l {
+    display: flex;
+    flex-direction: column;
+}
+
+.goods-box .navi-url .goods-info .price-container .r {
+    width: 46rpx;
+    height: 46rpx;
+}
+
+.goods-box .navi-url .goods-info .price-container .r .cart-img {
+    width: 46rpx;
+    height: 46rpx;
+}
+
+.goods-box .navi-url .goods-info .price-container .l .h {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #ff3456;
+}
+
+.goods-box .navi-url .goods-info .price-container .l .b {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.goods-box .navi-url .goods-info .price-container .l .no-level {
+    font-size: 26rpx;
+    color: #e00000;
+}
+
+.goods-box .navi-url .goods-info .price-container .l .b .price-w {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+}
+
+.goods-box .navi-url .goods-info .price-container .l .b .price-t {
+    font-size: 26rpx;
+    color: #e00000;
+    margin-right: 6rpx;
+}
+
+.goods-box .navi-url .goods-info .price-container .l .b .price-tag {
+    border: 1rpx solid #e00000;
+    color: #e00000;
+    background: #ffeaea;
+    border-radius: 100rpx;
+    padding: 0 6rpx;
+    font-size: 14rpx;
+    text-align: center;
+    line-height: 22rpx;
+    height: 22rpx;
+}
+
+.goods-box .navi-url .goods-info .price-container .retail-price {
+    font-size: 18rpx;
+    color: #000;
+    margin-bottom: 4rpx;
+    /* font-weight: bold; */
+}
+
+.no-goods-mask {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 200rpx;
+    height: 200rpx;
+    background: #000;
+    opacity: 0.3;
+}
+
+.sold-img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 200rpx;
+    height: 200rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.soldout {
+    height: 140rpx;
+    width: 140rpx;
+}
